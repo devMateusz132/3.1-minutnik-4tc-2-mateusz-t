@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -32,7 +33,7 @@ public partial class MainWindow : Window
     // True once the current phase has been started at least once (so a duration change
     // no longer overwrites its remaining time).
     private bool _phaseStarted;
-
+    private readonly List<string> _history = new();
     private int _completedCycles;
 
     public MainWindow()
@@ -121,8 +122,9 @@ public partial class MainWindow : Window
         }
         else
         {
-            // Work + break done: count the cycle and wait for the user to start the next one.
             _completedCycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_completedCycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             StopClock();
             _phase = Phase.Work;
             _phaseStarted = false;
